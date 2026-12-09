@@ -1,0 +1,110 @@
+@font-face { font-family: Homepage; src: url('assets/fonts/Pretendard-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Homepage; src: url('assets/fonts/Pretendard-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Homepage; src: url('assets/fonts/Pretendard-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: Homepage; src: url('assets/fonts/Pretendard-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+/* The homepage masthead uses the type, spacing and breakpoints of the published design. */
+.home header, #hero, .schools {
+  font-family: Homepage, sans-serif;
+  font-weight: 500;
+  color: #261d18;
+  letter-spacing: normal;
+}
+.home header {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%,1100px);
+  height: 72px;
+  margin: 0;
+  padding: 9px 9px 9px 39px;
+  border-color: #f2e3da;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at center,#ffffffed,white);
+  backdrop-filter: blur(12px);
+}
+.home header .brand { width: 104px; height: 30px; object-fit: contain; object-position: left; }
+.home header nav { margin: 0; gap: 0; font-weight: 500; }
+.home header nav a { padding: 6px 20px; line-height: 28px; }
+.home header nav [aria-current] { font-weight: 600; text-underline-offset: 2px; }
+.home header .button, #hero .button {
+  display: inline-flex; gap: 8px; align-items: center; justify-content: center;
+  padding: 0 24px; height: 52px; min-height: 52px;
+  color: white; background: #ee7426; border: none;
+  font-size: 16px; font-weight: 500; line-height: 28px;
+}
+.home header .button:hover, #hero .button:hover { background: #d26420; }
+#hero .outline { color: #261d18; border: 1px solid #d57944; background: white; padding-inline: 16px; }
+#hero .outline:hover { background: #fff7f1; }
+.home header .button svg, #hero .button svg { width: 23px; height: 23px; flex: none; }
+.home header .mobile-menu { display: none; }
+#hero {
+  margin: 0; padding: 180px 60px 120px; isolation: isolate; overflow: hidden;
+  background:
+    radial-gradient(ellipse 356.5px 243.5px at 70.67% 53.38%,#ffe2d1b3,transparent),
+    radial-gradient(ellipse 387px 309.5px at 50% 50%,#faf5f2,transparent),
+    radial-gradient(ellipse 358.5px 313.5px at 36.5% 52.95%,#f5d7c6b3,transparent), white;
+}
+#hero::before, #hero::after { display: none; }
+.hero-inner { max-width: 1240px; margin: auto; position: relative; }
+#hero h1 {
+  margin: 0 auto; max-width: 880px; font: 700 72px/1.2 Homepage,sans-serif;
+  letter-spacing: -.01em; text-wrap: wrap; word-break: keep-all;
+}
+#hero h1 + p { max-width: 640px; margin: 16px auto 24px; font-size: 16px; line-height: 1.5; word-break: keep-all; }
+#hero .actions { gap: 16px; }
+#hero .note { max-width: 640px; margin: 24px auto 0; font-size: 16px; line-height: 1.8; color: #877c75; font-weight: 300; word-break: normal; }
+#hero .down { margin: 44px auto 0; width: 30px; height: 30px; background: #ffe6d6; color: #8b7d75; display: grid; }
+#hero .down svg { width: 22px; height: 22px; }
+.hero-inner > img { position: absolute; z-index: -1; object-fit: contain; pointer-events: none; }
+#hero .notebook { width: 251px; height: 233px; left: -26px; bottom: -12px; right: auto; top: auto; }
+#hero .pencil { width: 218px; height: 172px; right: -40px; top: 151px; left: auto; bottom: auto; }
+.curves { position: absolute; z-index: -2; opacity: .1; pointer-events: none; transform: rotate(6deg); }
+.curves.left { width: 838px; left: -643px; top: -248px; bottom: -260px; }
+.curves.right { width: 1436px; right: -914px; top: -573px; bottom: -612px; overflow: hidden; }
+.curves i { display: block; position: absolute; width: 613px; height: 1230px; transform: translate(-50%,-50%); background: url(assets/hero-curve.svg) center/contain no-repeat; }
+.curves i:nth-child(1) { left: 47.028%; top: 47.211%; }
+.curves i:nth-child(2) { left: 48.2517%; top: 50.3738%; }
+.curves i:nth-child(3) { left: 52.8846%; top: 52.7315%; }
+.schools { padding: 32px 0; overflow: hidden; }
+.schools h2 { max-width: none; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 32px; font: 500 14px/24px Homepage,sans-serif; letter-spacing: -.01em; }
+.schools h2 span { font-size: 25px; color: #ee7426; }
+.schools .school-strip { display: block; overflow: hidden; mask-image: linear-gradient(to right,transparent,#000 18%,#000 82%,transparent); }
+.schools .school-track { display: flex; width: max-content; gap: 0; justify-content: flex-start; animation: slide-schools 28s linear infinite; }
+.schools .logo-group { display: flex; flex: none; gap: 64px; padding-right: 64px; height: 48px; }
+.schools img { width: 125px; max-width: none; height: 32px; object-fit: contain; }
+@keyframes slide-schools { to { transform: translateX(-25%); } }
+@keyframes float-widget { from { transform: translateY(-8px); } to { transform: translateY(8px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .notebook { animation: float-widget 3s ease-in-out infinite alternate; }
+  .pencil { animation: float-widget 3s ease-in-out infinite alternate-reverse; }
+}
+@media (prefers-reduced-motion: reduce) { .schools .school-track { animation: none; } }
+@media (max-width:1199px) {
+  .home header { height: 64px; padding: 9px 11px 9px 19px; flex-wrap: nowrap; }
+  .home header > nav, .home header > .button { display: none; }
+  .home header .mobile-menu { display: block; padding: 0; border: 0; }
+  .mobile-menu summary { display: grid; width: 44px; height: 44px; place-content: center; gap: 8px; border: 1px solid #f2dfd2; border-radius: 10px; background: #faf4ef; list-style: none; }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu summary span { width: 20px; height: 2px; background: #261d18; border-radius: 1px; }
+  .mobile-menu[open] summary span:first-child { transform: translateY(5px) rotate(45deg); }
+  .mobile-menu[open] summary span:last-child { transform: translateY(-5px) rotate(-45deg); }
+  .mobile-menu > div { position: absolute; inset: calc(100% - 1px) 0 auto; background: white; padding: 10px 20px 20px; border: 1px solid #f2e3da; border-radius: 0 0 16px 16px; }
+  .mobile-menu nav { flex-direction: column; padding: 0 0 10px; width: 100%; align-items: stretch; }
+  .mobile-menu > div > .button { width: 100%; }
+  #hero { padding: 160px 40px 80px; }
+  #hero h1 { font-size: 54px; }
+  #hero .notebook { width: 210px; height: 195px; left: -40px; bottom: -80px; }
+  #hero .pencil { width: 210px; height: 166px; right: -134px; }
+}
+@media (max-width:809px) {
+  #hero { padding: 140px 20px 80px; }
+  #hero h1 { font-size: 40px; }
+  #hero h1 + p, #hero .note { font-size: 15px; }
+  #hero .actions { flex-direction: column-reverse; align-items: center; }
+  #hero .button { width: 190px; font-size: 15px; padding: 0 12px; }
+  #hero .notebook { width: 156px; height: 144px; left: -36px; }
+  #hero .pencil { width: 156px; height: 123px; right: -101px; top: 360px; }
+  .schools h2 { font-size: 13px; }
+}
+
