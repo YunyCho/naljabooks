@@ -1,0 +1,7 @@
+.site-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #172348;
+  object-fit: contain;
+}
