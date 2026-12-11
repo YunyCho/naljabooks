@@ -2,8 +2,20 @@ import { c as jsx, o as initializeJsxRuntime } from "./react.Bu1HTcmY.mjs";
 
 initializeJsxRuntime();
 
+const videos = {
+  "./media/nalkku-kit.mp4": {
+    label: "꾸러미 30초",
+    poster: "./media/nalkku-kit.jpg",
+  },
+  "./media/nalkku-introduction-2026-12-11.mp4": {
+    label: "날자꾸러미 소개 영상",
+    poster: "./media/nalkku-introduction-2026-12-11.jpg",
+  },
+};
+
 export function renderSiteVideo(url, borderRadius) {
-  if (url !== "./media/nalkku-kit.mp4") return null;
+  const video = videos[url];
+  if (!video) return null;
 
   return jsx("video", {
     className: "site-video",
@@ -11,8 +23,8 @@ export function renderSiteVideo(url, borderRadius) {
     controls: true,
     playsInline: true,
     preload: "none",
-    "aria-label": "꾸러미 30초",
+    "aria-label": video.label,
     src: url,
-    poster: "./media/nalkku-kit.jpg",
+    poster: video.poster,
   });
 }
