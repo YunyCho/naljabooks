@@ -28,13 +28,19 @@
   padding: 0;
 }
 
-#product .framer-1g3yp01 {
-  gap: 10px;
-}
-
-#product .framer-1g3yp01 p {
+#product .kit-contents {
+  margin: 0;
+  padding-inline-start: 1.3em;
   font-size: clamp(15px, 1.3vw, 17px);
   line-height: 1.5;
+}
+
+#product .kit-contents li + li {
+  margin-top: 10px;
+}
+
+#product .kit-contents li::marker {
+  content: "✓  ";
 }
 
 #product :is(.framer-wnys9d, .framer-t8b892) {
