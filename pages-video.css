@@ -68,7 +68,25 @@
   display: none;
 }
 
+/* Keep the introduction's full frame inside narrow screens. */
+#reviews-1 .framer-1u2fntc-container {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+#reviews-1 .site-video {
+  position: absolute;
+  inset: 0;
+}
+
 @media (max-width: 809.98px) {
+  #reviews-1 {
+    scroll-margin-top: 48px;
+    padding-inline: 20px;
+  }
+
   #product {
     scroll-margin-top: 48px;
   }
