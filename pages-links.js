@@ -18,7 +18,7 @@
 
   function connectSignup() {
     for (const form of document.querySelectorAll('#cta form')) {
-      if (form.nextElementSibling?.classList.contains('published-signup')) continue;
+      if (form.parentElement.querySelector('.nk-actions, .published-signup')) continue;
       const link = document.createElement('a');
       link.className = 'published-signup';
       link.href = signup;

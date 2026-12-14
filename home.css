@@ -1,9 +1,9 @@
-@font-face { font-family: Homepage; src: url('assets/fonts/Pretendard-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: Homepage; src: url('assets/fonts/Pretendard-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: Homepage; src: url('assets/fonts/Pretendard-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
-@font-face { font-family: Homepage; src: url('assets/fonts/Pretendard-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Homepage; src: url('assets/fonts/NaljaSite-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Homepage; src: url('assets/fonts/NaljaSite-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Homepage; src: url('assets/fonts/NaljaSite-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: Homepage; src: url('assets/fonts/NaljaSite-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 /* The homepage masthead uses the type, spacing and breakpoints of the published design. */
-.home header, #hero, .schools {
+.home header, #hero {
   font-family: Homepage, sans-serif;
   font-weight: 500;
   color: #261d18;
@@ -53,33 +53,36 @@
 }
 #hero h1 + p { max-width: 640px; margin: 16px auto 24px; font-size: 16px; line-height: 1.5; word-break: keep-all; }
 #hero .actions { gap: 16px; }
-#hero .note { max-width: 640px; margin: 24px auto 0; font-size: 16px; line-height: 1.8; color: #877c75; font-weight: 300; word-break: normal; }
-#hero .down { margin: 44px auto 0; width: 30px; height: 30px; background: #ffe6d6; color: #8b7d75; display: grid; }
-#hero .down svg { width: 22px; height: 22px; }
 .hero-inner > img { position: absolute; z-index: -1; object-fit: contain; pointer-events: none; }
-#hero .notebook { width: 251px; height: 233px; left: -26px; bottom: -12px; right: auto; top: auto; }
 #hero .pencil { width: 218px; height: 172px; right: -40px; top: 151px; left: auto; bottom: auto; }
-.curves { position: absolute; z-index: -2; opacity: .1; pointer-events: none; transform: rotate(6deg); }
-.curves.left { width: 838px; left: -643px; top: -248px; bottom: -260px; }
-.curves.right { width: 1436px; right: -914px; top: -573px; bottom: -612px; overflow: hidden; }
-.curves i { display: block; position: absolute; width: 613px; height: 1230px; transform: translate(-50%,-50%); background: url(assets/hero-curve.svg) center/contain no-repeat; }
+/* Original Framer line groups, anchored to opposite corners of the shorter hero. */
+.curves {
+  position: absolute; z-index: -2; pointer-events: none; opacity: .1;
+  transform: rotate(6deg);
+}
+.curves.left { width: 838px; height: 924px; left: -643px; top: -68px; }
+.curves.right { width: 1436px; height: 1601px; right: -904px; bottom: -492px; }
+.curves i {
+  position: absolute; width: 613px; height: 1230px;
+  transform: translate(-306.434px, -615.064px);
+  background: url(assets/hero-curve.svg) center/contain no-repeat;
+}
 .curves i:nth-child(1) { left: 47.028%; top: 47.211%; }
 .curves i:nth-child(2) { left: 48.2517%; top: 50.3738%; }
 .curves i:nth-child(3) { left: 52.8846%; top: 52.7315%; }
-.schools { padding: 32px 0; overflow: hidden; }
-.schools h2 { max-width: none; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 32px; font: 500 14px/24px Homepage,sans-serif; letter-spacing: -.01em; }
-.schools h2 span { font-size: 25px; color: #ee7426; }
-.schools .school-strip { display: block; overflow: hidden; mask-image: linear-gradient(to right,transparent,#000 18%,#000 82%,transparent); }
-.schools .school-track { display: flex; width: max-content; gap: 0; justify-content: flex-start; animation: slide-schools 28s linear infinite; }
-.schools .logo-group { display: flex; flex: none; gap: 64px; padding-right: 64px; height: 48px; }
-.schools img { width: 125px; max-width: none; height: 32px; object-fit: contain; }
-@keyframes slide-schools { to { transform: translateX(-25%); } }
+@media (max-width: 1199px) {
+  .curves.left { left: -663px; top: -88px; height: 844px; }
+  .curves.right { right: -924px; bottom: -532px; height: 1521px; }
+}
+@media (max-width: 700px) {
+  .curves.left { left: -683px; top: -108px; }
+  .curves.right { right: -944px; }
+}
 @keyframes float-widget { from { transform: translateY(-8px); } to { transform: translateY(8px); } }
 @media (prefers-reduced-motion: no-preference) {
   .notebook { animation: float-widget 3s ease-in-out infinite alternate; }
   .pencil { animation: float-widget 3s ease-in-out infinite alternate-reverse; }
 }
-@media (prefers-reduced-motion: reduce) { .schools .school-track { animation: none; } }
 @media (max-width:1199px) {
   .home header { height: 64px; padding: 9px 11px 9px 19px; flex-wrap: nowrap; }
   .home header > nav, .home header > .button { display: none; }
@@ -92,19 +95,4 @@
   .mobile-menu > div { position: absolute; inset: calc(100% - 1px) 0 auto; background: white; padding: 10px 20px 20px; border: 1px solid #f2e3da; border-radius: 0 0 16px 16px; }
   .mobile-menu nav { flex-direction: column; padding: 0 0 10px; width: 100%; align-items: stretch; }
   .mobile-menu > div > .button { width: 100%; }
-  #hero { padding: 160px 40px 80px; }
-  #hero h1 { font-size: 54px; }
-  #hero .notebook { width: 210px; height: 195px; left: -40px; bottom: -80px; }
-  #hero .pencil { width: 210px; height: 166px; right: -134px; }
 }
-@media (max-width:809px) {
-  #hero { padding: 140px 20px 80px; }
-  #hero h1 { font-size: 40px; }
-  #hero h1 + p, #hero .note { font-size: 15px; }
-  #hero .actions { flex-direction: column-reverse; align-items: center; }
-  #hero .button { width: 190px; font-size: 15px; padding: 0 12px; }
-  #hero .notebook { width: 156px; height: 144px; left: -36px; }
-  #hero .pencil { width: 156px; height: 123px; right: -101px; top: 360px; }
-  .schools h2 { font-size: 13px; }
-}
-
